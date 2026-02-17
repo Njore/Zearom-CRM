@@ -6,6 +6,7 @@ from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager
 from config import Config
+from flask_cors import CORS
 
 db = SQLAlchemy()
 login_manager = LoginManager()
@@ -13,6 +14,9 @@ login_manager = LoginManager()
 def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
+
+    # Enable CORS for the API routes
+    CORS(app, resources={r"/api/*": {"origins": ["https://zearom.com", "http://localhost:3000"]}})
 
     db.init_app(app)
     login_manager.init_app(app)
@@ -31,7 +35,10 @@ def create_app():
     from app.routes.organizations import organizations_bp
     from app.routes.leads import leads_bp
     from app.routes.interactions import interactions_bp
+    from app.routes.form_submissions import api_bp, form_submissions_bp
 
+    app.register_blueprint(api_bp)
+    app.register_blueprint(form_submissions_bp)
     app.register_blueprint(auth_bp)
     app.register_blueprint(main_bp)
     app.register_blueprint(products_bp)

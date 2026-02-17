@@ -1,48 +1,24 @@
-# Project Structure:
-# zearom_crm/
-# ├── app/
-# │   ├── __init__.py
-# │   ├── models.py
-# │   ├── auth.py
-# │   ├── routes/
-# │   │   ├── __init__.py
-# │   │   ├── main.py
-# │   │   ├── products.py
-# │   │   ├── organizations.py
-# │   │   ├── leads.py
-# │   │   └── interactions.py
-# │   ├── templates/
-# │   │   ├── base.html
-# │   │   ├── dashboard.html
-# │   │   ├── products/
-# │   │   ├── organizations/
-# │   │   ├── leads/
-# │   │   └── interactions/
-# │   └── static/
-# ├── config.py
-# ├── requirements.txt
-# ├── .env.example
-# └── run.py
-
-# ============================================================================
-# requirements.txt
-# ============================================================================
-
+Authlib==1.3.0
+blinker==1.9.0
+certifi==2026.1.4
+cffi==2.0.0
+charset-normalizer==3.4.4
+click==8.3.1
+colorama==0.4.6
+cryptography==46.0.5
 Flask==3.0.0
-Flask-SQLAlchemy==3.1.1
+flask-cors==6.0.2
 Flask-Login==0.6.3
+Flask-SQLAlchemy==3.1.1
+greenlet==3.3.1
+idna==3.11
+itsdangerous==2.2.0
+Jinja2==3.1.6
+MarkupSafe==3.0.3
+pycparser==3.0
 python-dotenv==1.0.0
-authlib==1.3.0
 requests==2.31.0
-
-
-
-
-
-
-
-
-
-
-
-
+SQLAlchemy==2.0.46
+typing_extensions==4.15.0
+urllib3==2.6.3
+Werkzeug==3.1.5

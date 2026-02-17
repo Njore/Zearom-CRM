@@ -238,6 +238,20 @@
                             <span class="sidebar-text ml-3">Products</span>
                             <span class="tooltip">Products</span>
                         </a>
+                    <li>
+                        <a href="{{ url_for('products.list_products') }}" class="nav-link" onclick="handleNavClick(event)">
+                            <i class="fas fa-box"></i>
+                            <span class="sidebar-text ml-3">Products</span>
+                            <span class="tooltip">Products</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('form_submissions.list_submissions') }}" class="nav-link" onclick="handleNavClick(event)">
+                            <i class="fas fa-envelope"></i>
+                            <span class="sidebar-text ml-3">Form Submissions</span>
+                            <span class="tooltip">Form Submissions</span>
+                        </a>
+                    </li>
                     </li>
                 </ul>
             </nav>

@@ -5,7 +5,7 @@
 from flask import Blueprint, render_template
 from flask_login import login_required
 from app import db
-from app.models import Product, Organization, Lead, Interaction
+from app.models import Product, Organization, Lead, Interaction, FormSubmission
 from sqlalchemy import func
 
 main_bp = Blueprint('main', __name__)
@@ -18,7 +18,8 @@ def dashboard():
         'products': Product.query.filter_by(active=True).count(),
         'organizations': Organization.query.count(),
         'leads': Lead.query.filter_by(status='Active').count(),
-        'interactions': Interaction.query.count()
+        'interactions': Interaction.query.count(),
+        'pending_submissions': FormSubmission.query.filter_by(status='Pending').count()
     }
 
     # Lead stage distribution

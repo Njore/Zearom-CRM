@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% extends "base.html" %}
+
+{% block title %}Form Submissions{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Form Submissions</h2>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Company</th>
+                        <th>Interest</th>
+                        <th>Status</th>
+                        <th>Submitted</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for submission in submissions %}
+                    <tr>
+                        <td>{{ submission.id }}</td>
+                        <td>{{ submission.full_name }}</td>
+                        <td>{{ submission.email }}</td>
+                        <td>{{ submission.company or '-' }}</td>
+                        <td>{{ submission.interest_type }}</td>
+                        <td>
+                            {% if submission.status == 'Pending' %}
+                                <span class="badge bg-warning">{{ submission.status }}</span>
+                            {% elif submission.status == 'Converted' %}
+                                <span class="badge bg-success">{{ submission.status }}</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ submission.status }}</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ submission.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>
+                            <a href="{{ url_for('form_submissions.view_submission', id=submission.id) }}" class="btn btn-sm btn-primary">View</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+</body>
+</html>

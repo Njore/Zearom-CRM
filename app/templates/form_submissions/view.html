@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% extends "base.html" %}
+
+{% block title %}Submission #{{ submission.id }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Submission #{{ submission.id }}</h2>
+        <a href="{{ url_for('form_submissions.list_submissions') }}" class="btn btn-secondary">Back to List</a>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5>Contact Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>Full Name:</strong><br>
+                            {{ submission.full_name }}
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Email:</strong><br>
+                            {{ submission.email }}
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>Company:</strong><br>
+                            {{ submission.company or 'Not provided' }}
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Phone:</strong><br>
+                            {{ submission.phone or 'Not provided' }}
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <strong>Interest Type:</strong><br>
+                            <span class="badge bg-info">{{ submission.interest_type }}</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <strong>Message:</strong><br>
+                            <p class="mt-2">{{ submission.message or 'No message provided' }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5>Status</h5>
+                </div>
+                <div class="card-body">
+                    <p>
+                        <strong>Current Status:</strong><br>
+                        {% if submission.status == 'Pending' %}
+                            <span class="badge bg-warning">{{ submission.status }}</span>
+                        {% elif submission.status == 'Converted' %}
+                            <span class="badge bg-success">{{ submission.status }}</span>
+                        {% else %}
+                            <span class="badge bg-secondary">{{ submission.status }}</span>
+                        {% endif %}
+                    </p>
+                    <p>
+                        <strong>Submitted:</strong><br>
+                        {{ submission.created_at.strftime('%Y-%m-%d %H:%M') }}
+                    </p>
+
+                    {% if submission.status == 'Converted' and submission.lead_id %}
+                        <hr>
+                        <p>
+                            <strong>Converted to Lead:</strong><br>
+                            <a href="{{ url_for('leads.view_lead', id=submission.lead_id) }}" class="btn btn-sm btn-success">
+                                View Lead #{{ submission.lead_id }}
+                            </a>
+                        </p>
+                    {% endif %}
+                </div>
+            </div>
+
+            {% if submission.status == 'Pending' %}
+            <div class="card">
+                <div class="card-header">
+                    <h5>Actions</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('form_submissions.convert_to_lead', id=submission.id) }}" class="mb-2">
+                        <button type="submit" class="btn btn-success w-100" onclick="return confirm('Convert this submission to a lead?')">
+                            Convert to Lead
+                        </button>
+                    </form>
+                    <form method="POST" action="{{ url_for('form_submissions.reject_submission', id=submission.id) }}">
+                        <button type="submit" class="btn btn-danger w-100" onclick="return confirm('Reject this submission?')">
+                            Reject
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+</body>
+</html>
